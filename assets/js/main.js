@@ -19,6 +19,7 @@
  *   - Scroll animations (AOS)
  *   - Particles background
  *   - Spam-safe email reveal + "Request my CV" button
+ *   - Dark/light toggle (starting theme set by theme.js)
  *   - Current year in the footer
  * ============================================================
  */
@@ -282,6 +283,39 @@
     const body = encodeURIComponent("Hi Dimitrios,\n\nI came across your portfolio and would like to receive your CV.\n\nThanks,\n");
     window.location.href = `mailto:${getEmail()}?subject=${subject}&body=${body}`;
   }, true);
+
+  /* ----------------------------------------------------------
+   * Dark/light toggle
+   * theme.js already set the starting theme; this keeps the
+   * button in sync and saves the visitor's choice.
+   * -------------------------------------------------------- */
+  const themeButton = select(".theme-toggle");
+
+  /**
+   * Apply a theme and update the toggle's icon and label.
+   * @param {"light"|"dark"} theme
+   * @param {boolean} [save=false] - Remember the choice for next visit.
+   */
+  const applyTheme = (theme, save = false) => {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+    if (themeButton) {
+      const dark = theme === "dark";
+      const icon = themeButton.querySelector("i");
+      icon.classList.toggle("bi-moon-stars", !dark);
+      icon.classList.toggle("bi-sun", dark);
+      themeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (save) {
+      try { localStorage.setItem("theme", theme); } catch (e) { /* storage blocked */ }
+    }
+  };
+
+  applyTheme(document.documentElement.getAttribute("data-bs-theme") || "light");
+
+  on("click", ".theme-toggle", () => {
+    const current = document.documentElement.getAttribute("data-bs-theme");
+    applyTheme(current === "dark" ? "light" : "dark", true);
+  });
 
   /* ----------------------------------------------------------
    * Footer year
