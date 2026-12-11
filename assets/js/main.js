@@ -276,13 +276,49 @@
 
   /* ----------------------------------------------------------
    * "Request my CV" button
-   * Opens the visitor's mail app with subject and body filled in.
+   * A plain mailto: link does nothing on computers without a
+   * default mail app, so the button opens a small panel instead:
+   * the address, plus "Write in Gmail", "Open mail app" and
+   * "Copy email". Everything is built on click (spam protection).
    * -------------------------------------------------------- */
-  on("click", ".cv-request", () => {
-    const subject = encodeURIComponent("CV request");
-    const body = encodeURIComponent("Hi Dimitrios,\n\nI came across your portfolio and would like to receive your CV.\n\nThanks,\n");
-    window.location.href = `mailto:${getEmail()}?subject=${subject}&body=${body}`;
-  }, true);
+  const cvButton = select(".cv-request");
+  const cvPanel = select("#cv-panel");
+
+  /** Fill the panel's address and links (runs on first open). */
+  const fillCvPanel = () => {
+    const email = getEmail();
+    const subject = "CV request";
+    const body = "Hi Dimitrios,\n\nI came across your portfolio and would like to receive your CV.\n\nThanks,\n";
+    const q = (s) => encodeURIComponent(s);
+    select(".cv-email").textContent = email;
+    select(".cv-mailto").href = `mailto:${email}?subject=${q(subject)}&body=${q(body)}`;
+    select(".cv-gmail").href =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${q(email)}&su=${q(subject)}&body=${q(body)}`;
+    cvPanel.dataset.filled = "true";
+  };
+
+  if (cvButton && cvPanel) {
+    cvButton.addEventListener("click", () => {
+      if (!cvPanel.dataset.filled) fillCvPanel();
+      const open = cvPanel.hidden;  // toggle open/closed
+      cvPanel.hidden = !open;
+      cvButton.setAttribute("aria-expanded", String(open));
+    });
+
+    // Copy the address; shows "Copied" for 2 seconds
+    on("click", ".cv-copy", function () {
+      const label = this.querySelector("span");
+      const done = (text) => {
+        label.textContent = text;
+        setTimeout(() => (label.textContent = "Copy email"), 2000);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(getEmail()).then(() => done("Copied"), () => done("Copy failed"));
+      } else {
+        done("Copy failed");
+      }
+    });
+  }
 
   /* ----------------------------------------------------------
    * Dark/light toggle

@@ -786,6 +786,32 @@ section {
   margin-right: 6px;
 }
 
+/* Panel opened by "Request my CV": full width under the text and buttons */
+.cv-panel {
+  flex-basis: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.cv-panel p {
+  margin-bottom: 10px;
+}
+
+.cv-panel .cv-email {
+  color: var(--color-heading);
+  word-break: break-all;
+}
+
+.cv-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-panel-actions .btn i {
+  margin-right: 4px;
+}
+
 /*--------------------------------------------------------------
 # 13. Footer
   Pinned to the bottom of the sidebar on desktop.

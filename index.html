@@ -197,7 +197,8 @@
               </div>
               <div class="col-lg-6">
                 <ul>
-                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Degree:</strong> <span>BSc CS · MSc Data Science with AI</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>BSc:</strong> <span>Computer Science</span></li>
+                  <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>MSc:</strong> <span>Data Science with AI</span></li>
                   <li><i class="bi bi-chevron-right" aria-hidden="true"></i> <strong>Open to work:</strong> <span>Yes</span></li>
                 </ul>
               </div>
@@ -220,6 +221,8 @@
             My expertise lies in data science and artificial intelligence, with a strong foundation in machine learning,
             deep learning, and advanced analytics. I also build dynamic, scalable web applications with Django and Flask,
             blending AI techniques with solid development practices to create data-driven applications.
+            Alongside this, I bring a long background in IT: designing and securing networks, managing user access,
+            and keeping servers and hardware running smoothly.
           </p>
         </div>
 
@@ -227,8 +230,8 @@
         <div class="row gy-4" data-aos="fade-up">
 
           <div class="col-lg-6 skill-group">
-            <h3><i class="bi bi-braces" aria-hidden="true"></i> Languages</h3>
-            <span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">HTML/CSS</span>
+            <h3><i class="bi bi-bar-chart" aria-hidden="true"></i> Data and statistics</h3>
+            <span class="tag">Pandas</span><span class="tag">PySpark</span><span class="tag">EDA</span><span class="tag">Hypothesis testing</span><span class="tag">Statistical analysis</span><span class="tag">Data visualization</span>
           </div>
 
           <div class="col-lg-6 skill-group">
@@ -237,13 +240,23 @@
           </div>
 
           <div class="col-lg-6 skill-group">
-            <h3><i class="bi bi-bar-chart" aria-hidden="true"></i> Data and statistics</h3>
-            <span class="tag">Pandas</span><span class="tag">PySpark</span><span class="tag">EDA</span><span class="tag">Hypothesis testing</span><span class="tag">Statistical analysis</span><span class="tag">Data visualization</span>
+            <h3><i class="bi bi-braces" aria-hidden="true"></i> Languages</h3>
+            <span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">C</span><span class="tag">Java</span><span class="tag">HTML/CSS</span>
           </div>
 
           <div class="col-lg-6 skill-group">
-            <h3><i class="bi bi-hdd-network" aria-hidden="true"></i> Web and infrastructure</h3>
-            <span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Networking</span><span class="tag">Linux/Windows Server</span><span class="tag">Hardware maintenance</span>
+            <h3><i class="bi bi-window-stack" aria-hidden="true"></i> Web development</h3>
+            <span class="tag">Django</span><span class="tag">Flask</span><span class="tag">Bootstrap</span><span class="tag">Git/GitHub</span>
+          </div>
+
+          <div class="col-lg-6 skill-group">
+            <h3><i class="bi bi-shield-lock" aria-hidden="true"></i> Networking and cybersecurity</h3>
+            <span class="tag">Cisco networking</span><span class="tag">TCP/IP</span><span class="tag">Network security</span><span class="tag">Access control</span><span class="tag">Structured cabling</span>
+          </div>
+
+          <div class="col-lg-6 skill-group">
+            <h3><i class="bi bi-pc-display" aria-hidden="true"></i> Systems and hardware</h3>
+            <span class="tag">Linux and Windows Server</span><span class="tag">Virtualization</span><span class="tag">Hardware troubleshooting</span><span class="tag">PC building and repair</span>
           </div>
 
         </div>
@@ -303,19 +316,36 @@
         </div>
 
         <!-- CV request + contact (the CV is not published; visitors ask for it).
-             .cv-request opens the visitor's mail app (address built in main.js). -->
+             .cv-request opens the .cv-panel below, which main.js fills with the
+             email address and Gmail / mail app / copy options. -->
         <div class="resume-cta" data-aos="fade-up">
           <div class="resume-cta-text">
             <h3><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Want my full CV?</h3>
             <p>It's available on request. Send me a short message and I'll email it to you.</p>
           </div>
           <div class="resume-cta-actions">
-            <button type="button" class="btn btn-primary cv-request">
+            <button type="button" class="btn btn-primary cv-request" aria-expanded="false" aria-controls="cv-panel">
               <i class="bi bi-envelope" aria-hidden="true"></i> Request my CV
             </button>
             <a class="btn btn-outline-primary" href="https://www.linkedin.com/in/dpoulimenos/" target="_blank" rel="noopener noreferrer">
               <i class="bi bi-linkedin" aria-hidden="true"></i> Message me on LinkedIn
             </a>
+          </div>
+
+          <!-- Shown when "Request my CV" is clicked (filled in by main.js) -->
+          <div id="cv-panel" class="cv-panel" hidden>
+            <p>Send a short message to <strong class="cv-email"></strong> and I'll reply with my CV.</p>
+            <div class="cv-panel-actions">
+              <a class="btn btn-primary btn-sm cv-gmail" href="#" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-google" aria-hidden="true"></i> Write in Gmail
+              </a>
+              <a class="btn btn-outline-primary btn-sm cv-mailto" href="#">
+                <i class="bi bi-envelope-open" aria-hidden="true"></i> Open mail app
+              </a>
+              <button type="button" class="btn btn-outline-primary btn-sm cv-copy">
+                <i class="bi bi-clipboard" aria-hidden="true"></i> <span>Copy email</span>
+              </button>
+            </div>
           </div>
         </div>
 
