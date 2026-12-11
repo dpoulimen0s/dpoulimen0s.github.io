@@ -1,0 +1,657 @@
+/**
+ * ============================================================
+ * Author:   dpoulimen0s (Dimitrios Poulimenos)
+ * Site:     https://dpoulimen0s.github.io/
+ * File:     assets/css/index.css — site theme
+ * Based on: iPortfolio template by BootstrapMade.com
+ *
+ * Loaded after Bootstrap 5.3 (CDN), so rules here override it.
+ *
+ * Contents:
+ *   1. Variables (colors, sizes)
+ *   2. General
+ *   3. Back-to-top button
+ *   4. Sidebar header + profile
+ *   5. Navigation (desktop + mobile)
+ *   6. Hero
+ *   7. Sections (shared)
+ *   8. About
+ *   9. Skills
+ *  10. Education timeline
+ *  11. Projects
+ *  12. CV and contact
+ *  13. Footer
+ *  14. Responsive (below 1200px / 768px)
+ * ============================================================
+ */
+
+/*--------------------------------------------------------------
+# 1. Variables
+  Change a color here and it updates everywhere.
+--------------------------------------------------------------*/
+:root {
+  --color-primary: #0275d8;        /* buttons, links, progress accents */
+  --color-primary-light: #37b3ed;  /* hover state for links/buttons */
+  --color-accent: #149ddd;         /* underlines, icons, active filter */
+  --color-heading: #173b6c;        /* section titles */
+  --color-text: #272829;           /* body text */
+  --color-dark: #050d18;           /* strong labels */
+  --color-sidebar: #040b14;        /* sidebar + footer background */
+  --color-sidebar-text: #a8a9b4;
+  --color-sidebar-icon: #6f7180;
+  --color-section-bg: #f5f8fd;     /* alternate section background */
+  --color-tag-bg: #e4edf9;         /* skill/project tags */
+  --color-timeline: #1f5297;       /* education timeline line */
+  --sidebar-width: 300px;
+}
+
+/*--------------------------------------------------------------
+# 2. General
+--------------------------------------------------------------*/
+body {
+  font-family: "Open Sans", sans-serif;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-light);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Raleway", sans-serif;
+}
+
+/* Visible focus ring for keyboard users (mouse clicks are unaffected) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Inline links inside paragraphs */
+.text-link {
+  font-weight: 600;
+}
+
+/*--------------------------------------------------------------
+# 3. Back-to-top button
+  Hidden until main.js adds .active after 100px of scrolling.
+--------------------------------------------------------------*/
+.back-to-top {
+  position: fixed;
+  visibility: hidden;
+  opacity: 0;
+  right: 15px;
+  bottom: 15px;
+  z-index: 996;
+  background: var(--color-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: all 0.4s;
+}
+
+.back-to-top i {
+  font-size: 28px;
+  color: #fff;
+  line-height: 0;
+}
+
+.back-to-top:hover {
+  background: var(--color-primary-light);
+}
+
+.back-to-top.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/*--------------------------------------------------------------
+# 4. Sidebar header + profile
+  Fixed on the left on desktop; slides in from the left on mobile.
+--------------------------------------------------------------*/
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  padding: 0 15px;
+  background: var(--color-sidebar);
+  overflow-y: auto;
+  z-index: 9997;
+  transition: left 0.5s ease-in-out;
+}
+
+#header .profile img {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin: 30px auto;
+}
+
+/* Round social buttons under the photo */
+#header .profile .social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #212431;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+#header .profile .social-links a:hover {
+  background: var(--color-primary);
+}
+
+/* Hand-drawn Kaggle "k" (stroke follows the link color) */
+.kaggle-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* Main content sits to the right of the sidebar */
+#main {
+  margin-left: var(--sidebar-width);
+}
+
+.container,
+.container-fluid {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/*--------------------------------------------------------------
+# 5. Navigation
+--------------------------------------------------------------*/
+/* Desktop: vertical list in the sidebar */
+.nav-menu {
+  padding-top: 30px;
+}
+
+.nav-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-menu li {
+  white-space: nowrap;
+}
+
+.nav-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  margin-bottom: 8px;
+  color: var(--color-sidebar-text);
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.nav-menu a i {
+  font-size: 22px;
+  color: var(--color-sidebar-icon);
+  transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #fff;
+}
+
+.nav-menu a:hover i,
+.nav-menu a.active i {
+  color: var(--color-accent);
+}
+
+/* Mobile: round toggle button in the top-right corner */
+.mobile-nav-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 24px;
+  line-height: 0;
+  cursor: pointer;
+  transition: background 0.4s;
+}
+
+.mobile-nav-toggle:hover {
+  background: var(--color-primary-light);
+}
+
+/* Added to <body> by main.js while the mobile menu is open */
+.mobile-nav-active {
+  overflow: hidden;
+}
+
+.mobile-nav-active #header {
+  left: 0;
+}
+
+/*--------------------------------------------------------------
+# 6. Hero
+  Full-screen intro; particles canvas sits behind the text.
+--------------------------------------------------------------*/
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  padding: 0;
+}
+
+#hero #particles-js {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-sidebar);
+  z-index: 1;
+}
+
+#hero .hero-container {
+  position: relative;
+  z-index: 2;
+  min-width: 300px;
+  padding: 0 15px;
+  text-align: center;
+}
+
+#hero h1 {
+  margin: 0 0 10px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+
+#hero p {
+  margin-bottom: 50px;
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  color: #fff;
+}
+
+/* Typed text gets an accent underline */
+#hero p span {
+  padding-bottom: 4px;
+  letter-spacing: 1px;
+  border-bottom: 3px solid var(--color-accent);
+}
+
+/*--------------------------------------------------------------
+# 7. Sections (shared)
+--------------------------------------------------------------*/
+section {
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.section-bg {
+  background: var(--color-section-bg);
+}
+
+.section-title {
+  padding-bottom: 30px;
+}
+
+.section-title h2 {
+  position: relative;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+/* Short accent line under each section title */
+.section-title h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50px;
+  height: 3px;
+  background: var(--color-accent);
+}
+
+.section-title p {
+  text-align: justify;
+}
+
+.section-title p:last-child {
+  margin-bottom: 0;
+}
+
+/* Rounded label used in Skills and Projects */
+.tag {
+  display: inline-block;
+  margin: 0 6px 8px 0;
+  padding: 5px 12px;
+  border-radius: 50px;
+  background: var(--color-tag-bg);
+  color: var(--color-heading);
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/*--------------------------------------------------------------
+# 8. About
+--------------------------------------------------------------*/
+.about .content h3 {
+  margin-bottom: 20px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.about .content ul {
+  padding: 0;
+  list-style: none;
+}
+
+.about .content ul li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.about .content ul i {
+  font-size: 16px;
+  line-height: 0;
+  color: var(--color-accent);
+}
+
+.about .email-reveal {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+/*--------------------------------------------------------------
+# 9. Skills
+  Grouped tags instead of percentage bars.
+--------------------------------------------------------------*/
+.skill-group h3 {
+  margin-bottom: 12px;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+
+.skill-group h3 i {
+  margin-right: 6px;
+  color: var(--color-accent);
+}
+
+/*--------------------------------------------------------------
+# 10. Education timeline
+  Vertical line with a circle marker per entry.
+--------------------------------------------------------------*/
+.resume .resume-item {
+  position: relative;
+  margin-top: -2px;
+  padding: 0 0 20px 20px;
+  border-left: 2px solid var(--color-timeline);
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 0;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--color-timeline);
+}
+
+.resume .resume-item h4 {
+  margin-bottom: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+
+.resume .resume-item h5 {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 15px;
+  background: var(--color-tag-bg);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.resume .resume-item p {
+  margin-bottom: 6px;
+}
+
+/*--------------------------------------------------------------
+# 11. Projects
+  Filter bar + card grid (layout handled by Isotope in main.js).
+--------------------------------------------------------------*/
+/* Filter bar */
+#portfolio-filters {
+  margin: 0 auto 35px;
+  padding: 2px 15px;
+  list-style: none;
+  text-align: center;
+  background: #fff;
+  border-radius: 50px;
+}
+
+#portfolio-filters li {
+  display: inline-block;
+}
+
+#portfolio-filters button {
+  margin-bottom: 5px;
+  padding: 10px 15px 8px;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+}
+
+#portfolio-filters button:hover,
+#portfolio-filters button.filter-active {
+  color: var(--color-accent);
+}
+
+/* Card */
+.portfolio .portfolio-item {
+  margin-bottom: 30px;
+}
+
+.portfolio-card {
+  display: block;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #dce8f8;
+  color: var(--color-text);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.portfolio-card:hover {
+  color: var(--color-text);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(23, 59, 108, 0.12);
+}
+
+/* Image area: fixed height, image zooms slightly on hover */
+.portfolio-img {
+  height: 200px;
+  overflow: hidden;
+  background: var(--color-section-bg);
+}
+
+.portfolio-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.portfolio-card:hover .portfolio-img img {
+  transform: scale(1.06);
+}
+
+.portfolio-body {
+  padding: 14px 16px 10px;
+}
+
+.portfolio-body h4 {
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.portfolio-body p {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* Optional headline result line, e.g. "92% test accuracy" */
+.portfolio-body .result {
+  font-weight: 600;
+}
+
+.portfolio-body .result i {
+  color: var(--color-accent);
+}
+
+.portfolio-body .tag {
+  font-size: 12px;
+}
+
+/*--------------------------------------------------------------
+# 12. CV and contact
+--------------------------------------------------------------*/
+.contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.contact-actions .btn i {
+  margin-right: 6px;
+}
+
+/*--------------------------------------------------------------
+# 13. Footer
+  Pinned to the bottom of the sidebar on desktop.
+--------------------------------------------------------------*/
+#footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  padding: 15px;
+  background: var(--color-sidebar);
+  color: var(--color-sidebar-text);
+  font-size: 14px;
+  text-align: center;
+  z-index: 9999;
+}
+
+#footer .credits {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+#footer .credits a {
+  color: var(--color-sidebar-text);
+  text-decoration: underline;
+}
+
+/*--------------------------------------------------------------
+# 14. Responsive
+--------------------------------------------------------------*/
+/* Tablets and phones: hide the sidebar off-screen, full-width content */
+@media (max-width: 1199px) {
+  #header {
+    left: calc(-1 * var(--sidebar-width));
+  }
+
+  #main {
+    margin-left: 0;
+  }
+
+  .container,
+  .container-fluid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #footer {
+    position: static;
+    width: auto;
+  }
+}
+
+/* Phones: smaller hero text */
+@media (max-width: 768px) {
+  #hero h1 {
+    font-size: 32px;
+  }
+
+  #hero p {
+    font-size: 20px;
+  }
+
+  /* Justified text leaves large gaps on narrow screens */
+  .section-title p {
+    text-align: left;
+  }
+}
+
+/* Respect the system "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

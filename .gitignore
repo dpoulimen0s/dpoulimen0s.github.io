@@ -1,0 +1,12 @@
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editor settings
+.vscode/
+
+# Private files that must never be published
+*.pdf
+*.docx
+*.env
