@@ -163,6 +163,19 @@
     });
   }
 
+  /**
+   * Give every project card the height of the tallest one so the
+   * grid lines up, then let Isotope re-position the cards.
+   * @param {Isotope} iso - The project grid's Isotope instance.
+   */
+  const equalizeCards = (iso) => {
+    const cards = select(".portfolio-card", true);
+    cards.forEach((card) => (card.style.height = "auto"));
+    const tallest = Math.max(...cards.map((card) => card.offsetHeight));
+    cards.forEach((card) => (card.style.height = tallest + "px"));
+    iso.layout();
+  };
+
   /* ----------------------------------------------------------
    * Project filtering (Isotope)
    * Runs on "load" so images have their size before layout.
@@ -174,6 +187,16 @@
     const iso = new Isotope(container, {
       itemSelector: ".portfolio-item",
       layoutMode: "fitRows"
+    });
+
+    // Equal card heights now, after web fonts load, and on resize
+    // (text wraps differently at each width)
+    equalizeCards(iso);
+    if (document.fonts) document.fonts.ready.then(() => equalizeCards(iso));
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => equalizeCards(iso), 150);
     });
 
     // Registered once (the old code added a new listener on every click)
